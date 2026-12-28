@@ -77,3 +77,11 @@ Short Hop remembers the last five links created in this browser, so users can fi
 | Reuse a custom slug for a different destination     | The form reports that the slug is in use; the original still redirects to its first destination. |
 | Create a link with source, medium and campaign tags | All three UTM tags appear on the redirect destination.                                           |
 | Refresh after creating links                        | Recent links are still available after the refresh.                                              |
+
+## Possible improvements
+
+These ideas are not implemented in this submission.
+
+- **Destination preview.** Offer an optional preview link that shows the destination domain and expiry before continuing. This helps someone decide whether to trust a link they received, without adding friction to every redirect.
+- **QR codes for offline campaigns.** Let users download a QR code for a short link they can put on a flyer, poster, or event sign. A distinct UTM source for the printed version would help distinguish scans from visits through the same campaign’s online links.
+- **Private link management and basic analytics.** Give link owners a way to disable a link early and see aggregate daily redirect counts. Keep that view private, avoid collecting personal identifiers, and make sure a disabled link is removed from the redirect cache immediately.
