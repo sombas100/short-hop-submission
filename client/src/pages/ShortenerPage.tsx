@@ -1,4 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
+import RecentLinks from "../components/RecentLinks";
+import {
+  addRecentLink,
+  loadRecentLinks,
+  saveRecentLinks,
+} from "../lib/recentLinks";
 
 const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -7,6 +13,11 @@ export default function ShortenerPage() {
   const [error, setError] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
   const [pending, setPending] = useState(false);
+  const [recentLinks, setRecentLinks] = useState(loadRecentLinks);
+
+  useEffect(() => {
+    saveRecentLinks(recentLinks);
+  }, [recentLinks]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,6 +58,13 @@ export default function ShortenerPage() {
       }
 
       setShortUrl(data.shortUrl);
+      setRecentLinks((current) =>
+        addRecentLink(current, {
+          shortUrl: data.shortUrl,
+          destinationHost: parsedUrl.hostname,
+          expiresAt: data.expiresAt ?? null,
+        }),
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -263,7 +281,7 @@ export default function ShortenerPage() {
             </p>
           </section>
         )}
-
+        <RecentLinks links={recentLinks} onClear={() => setRecentLinks([])} />
         <footer className="pb-8 pt-6 text-xs leading-relaxed text-[#5A6057]">
           Links stay active unless you set an expiry.
         </footer>
