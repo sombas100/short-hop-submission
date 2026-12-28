@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
+import { linksRouter } from "./routes/links.route";
 dotenv.config();
 
 const app = express();
@@ -40,6 +41,7 @@ app.post("/examples", async (req, res) => {
     .returning("*");
   res.json({ doc });
 });
+app.use(linksRouter);
 
 const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => {
