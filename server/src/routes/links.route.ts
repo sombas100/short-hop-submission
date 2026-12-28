@@ -46,7 +46,17 @@ linksRouter.post("/api/links", async (req, res, next) => {
         return;
       }
     }
+        const campaignFields = [
+      ["utm_source", req.body?.utmSource],
+      ["utm_medium", req.body?.utmMedium],
+      ["utm_campaign", req.body?.utmCampaign],
+    ] as const;
 
+    for (const [key, value] of campaignFields) {
+      if (typeof value === "string" && value.trim() !== "") {
+        destination.searchParams.set(key, value.trim());
+      }
+    }
     const link = await createLink(destination.href, customSlug, expiresAt);
     if (!link) {
       res.status(customSlug ? 409 : 503).json({

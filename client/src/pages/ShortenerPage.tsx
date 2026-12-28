@@ -25,6 +25,9 @@ export default function ShortenerPage() {
 
       const slug = String(form.get("slug") ?? "").trim();
       const expiry = String(form.get("expiresAt") ?? "");
+      const utmSource = String(form.get("utmSource") ?? "").trim();
+      const utmMedium = String(form.get("utmMedium") ?? "").trim();
+      const utmCampaign = String(form.get("utmCampaign") ?? "").trim();
       const response = await fetch(`${apiUrl.replace(/\/$/, "")}/api/links`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -32,6 +35,9 @@ export default function ShortenerPage() {
           destinationUrl,
           ...(slug && { slug }),
           ...(expiry && { expiresAt: new Date(expiry).toISOString() }),
+          ...(utmSource && { utmSource }),
+          ...(utmMedium && { utmMedium }),
+          ...(utmCampaign && { utmCampaign }),
         }),
       });
 
@@ -138,6 +144,39 @@ export default function ShortenerPage() {
               </p>
             )}
           </div>
+
+          <details className="mt-5 border-t border-[#CBC9C0] pt-4">
+            <summary className="cursor-pointer text-sm font-semibold text-[#20231F]">
+              Campaign tracking (optional)
+            </summary>
+
+            <div className="mt-3 grid gap-3">
+              {[
+                { name: "utmSource", label: "Source", placeholder: "linkedin" },
+                { name: "utmMedium", label: "Medium", placeholder: "social" },
+                {
+                  name: "utmCampaign",
+                  label: "Campaign",
+                  placeholder: "spring_launch",
+                },
+              ].map(({ name, label, placeholder }) => (
+                <label
+                  key={name}
+                  htmlFor={name}
+                  className="block text-sm font-semibold"
+                >
+                  {label}
+                  <input
+                    id={name}
+                    name={name}
+                    type="text"
+                    placeholder={placeholder}
+                    className="mt-1 block h-11 w-full rounded-sm border border-[#8A8D83] bg-white px-3 text-sm font-normal focus-visible:ring-2 focus-visible:ring-[#AD3522]"
+                  />
+                </label>
+              ))}
+            </div>
+          </details>
 
           <fieldset className="min-w-0 border-t border-[#CBC9C0] pt-5 sm:border-l sm:border-t-0 sm:pl-7 sm:pt-0">
             <legend className="sr-only">Optional link settings</legend>

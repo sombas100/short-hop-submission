@@ -68,7 +68,4 @@ The cache is per process and starts empty after a restart; the links themselves 
 | Visit an expiring link before and after expiry     | `302` before expiry, then `410` with no `Location` header.                                       |
 | Reuse a custom slug for a different destination    | The form reports that the slug is in use; the original still redirects to its first destination. |
 
-## Next steps
-
-- Add optional UTM fields while preserving existing query parameters on the destination URL.
-- Automate the redirect and expiry checks, including a test that verifies a cache hit does not query PostgreSQL.
+Optional utmSource, utmMedium, and utmCampaign fields add utm_source, utm_medium, and utm_campaign to the destination URL. Existing unrelated query parameters are preserved. If a UTM field is left blank, it doesn’t replace an existing value. Short Hop adds the tags but doesn’t collect analytics.
